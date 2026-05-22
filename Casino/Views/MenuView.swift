@@ -408,34 +408,53 @@ struct RoundReviewView: View {
     let variant: GameVariant
     let onDismiss: () -> Void
 
+    private var recentEvents: [RoundEvent] {
+        Array(events.suffix(4))
+    }
+
+    private var effectiveStartBoard: [Card] {
+        if events.count > 4 {
+            return events[events.count - 5].boardAfter
+        }
+        return startBoard
+    }
+
+    private var effectiveStartBuilds: [Build] {
+        if events.count > 4 {
+            return events[events.count - 5].buildsAfter
+        }
+        return startBuilds
+    }
+
     var body: some View {
         ZStack {
             Color.black.opacity(0.85).ignoresSafeArea()
 
             VStack(spacing: 16) {
-                Text(variant == .china ? "Round Review" : "Round \(roundNumber) Review")
-                    .font(.system(size: 28, weight: .heavy, design: .rounded))
+                Text(variant == .china ? "Recent Plays" : "Round \(roundNumber) Review")
+                    .font(.system(size: 34, weight: .heavy, design: .rounded))
                     .foregroundColor(.yellow)
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Opening Board")
-                            .font(.system(size: 16, weight: .bold, design: .rounded))
+                            .font(.system(size: 20, weight: .bold, design: .rounded))
                             .foregroundColor(.white.opacity(0.7))
 
-                        boardDisplay(cards: startBoard, builds: startBuilds)
+                        boardDisplay(cards: effectiveStartBoard, builds: effectiveStartBuilds)
 
                         Divider().background(Color.white.opacity(0.3))
 
-                        if events.isEmpty {
+                        if recentEvents.isEmpty {
                             Text("No actions yet this round.")
+                                .font(.system(size: 18))
                                 .foregroundColor(.white.opacity(0.5))
                                 .italic()
                         } else {
-                            ForEach(events) { event in
-                                VStack(alignment: .leading, spacing: 4) {
+                            ForEach(recentEvents) { event in
+                                VStack(alignment: .leading, spacing: 6) {
                                     Text(event.description)
-                                        .font(.system(size: 15, weight: .semibold, design: .rounded))
+                                        .font(.system(size: 19, weight: .semibold, design: .rounded))
                                         .foregroundColor(.white)
 
                                     boardDisplay(cards: event.boardAfter, builds: event.buildsAfter)
@@ -448,9 +467,9 @@ struct RoundReviewView: View {
                 }
 
                 Button("Close") { onDismiss() }
-                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .font(.system(size: 22, weight: .bold, design: .rounded))
                     .foregroundColor(.black)
-                    .frame(width: 140, height: 44)
+                    .frame(width: 160, height: 48)
                     .background(Color.yellow)
                     .clipShape(Capsule())
             }
@@ -463,7 +482,7 @@ struct RoundReviewView: View {
             + builds.map { "[\($0.isLocked ? "Locked " : "")Build \($0.targetValue)]" }
         let display = items.isEmpty ? "(empty)" : items.joined(separator: "  ")
         return Text(display)
-            .font(.system(size: 14, design: .monospaced))
+            .font(.system(size: 18, design: .monospaced))
             .foregroundColor(.green)
     }
 }

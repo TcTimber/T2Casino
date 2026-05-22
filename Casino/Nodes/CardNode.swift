@@ -96,21 +96,10 @@ final class CardNode: SKSpriteNode {
         path.lineWidth = 1.5
         path.stroke()
 
-        let insetPath = UIBezierPath(roundedRect: rect.insetBy(dx: 6, dy: 6), cornerRadius: 4)
-        UIColor(red: 0.85, green: 0.75, blue: 0.45, alpha: 0.6).setStroke()
-        insetPath.lineWidth = 1.5
-        insetPath.stroke()
-
-        let diamond = UIBezierPath()
-        let cx = rect.midX, cy = rect.midY
-        let dx: CGFloat = 12, dy: CGFloat = 16
-        diamond.move(to: CGPoint(x: cx, y: cy - dy))
-        diamond.addLine(to: CGPoint(x: cx + dx, y: cy))
-        diamond.addLine(to: CGPoint(x: cx, y: cy + dy))
-        diamond.addLine(to: CGPoint(x: cx - dx, y: cy))
-        diamond.close()
-        UIColor(red: 0.85, green: 0.75, blue: 0.45, alpha: 0.7).setFill()
-        diamond.fill()
+        let insetRect = rect.insetBy(dx: 4, dy: 4)
+        if let logo = UIImage(named: "CardBack") {
+            logo.draw(in: insetRect)
+        }
     }
 
     private func updateAppearance() {
