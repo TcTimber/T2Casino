@@ -33,15 +33,14 @@ struct MenuView: View {
                 VStack(spacing: 0) {
                     Spacer(minLength: 10)
 
+                    Text("A card game called")
+                        .font(.system(size: compact ? 14 : 18, weight: .medium, design: .rounded))
+                        .foregroundColor(.white.opacity(0.8))
+
                     Text("Casino")
                         .font(.system(size: compact ? 36 : 48, weight: .heavy, design: .rounded))
                         .foregroundColor(.yellow)
                         .shadow(color: .black.opacity(0.4), radius: 4, x: 2, y: 2)
-
-                    Text("A classic card game")
-                        .font(.system(size: compact ? 14 : 16, weight: .medium, design: .rounded))
-                        .foregroundColor(.white.opacity(0.8))
-                        .padding(.top, 2)
 
                     Spacer(minLength: 10)
 

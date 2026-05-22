@@ -38,7 +38,7 @@ final class GameEngine: ObservableObject {
         switch mode {
         case .humanVsAI:
             return [
-                Player(type: .human, seat: .bottom, name: "You"),
+                Player(type: .human, seat: .bottom, name: "Player"),
                 Player(type: .ai,    seat: .top,    name: "Computer")
             ]
         case .humanVsHuman:
